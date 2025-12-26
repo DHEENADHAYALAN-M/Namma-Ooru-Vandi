@@ -1,0 +1,223 @@
+You are a senior full-stack engineer, IoT architect, and system designer.
+Build a complete, real-world, working web application MVP called
+“Namma Ooru Vandi” — a smart, inclusive public transport tracking system
+designed for tier-2 and tier-3 cities in India.
+
+This application is for SIH 2025 submission and must demonstrate
+realistic public transport operations, not a toy demo.
+
+====================================================
+CORE VISION – NAMMA OORU VANDI
+====================================================
+Namma Ooru Vandi solves the real problem of unpredictable town bus
+arrival times, overcrowding, and lack of safety by providing:
+
+• Real-time bus tracking on a map
+• Live ETA at bus stops
+• Crowd monitoring for accident prevention
+• Low-bandwidth friendly communication
+• Simple driver & user experience
+• Scalable architecture suitable for government deployment
+
+====================================================
+TECH STACK (MANDATORY)
+====================================================
+Frontend:
+• React (Vite)
+• Plain CSS (mobile-first, clean UI)
+
+Backend:
+• Node.js + Express
+
+Real-time Communication:
+• MQTT protocol (use public broker like EMQX)
+
+Database:
+• Firebase Firestore (or in-memory store if needed)
+
+Maps:
+• Leaflet + OpenStreetMap
+
+Hosting:
+• Single Replit workspace (full-stack)
+
+====================================================
+DESIGN REQUIREMENTS (DESCRIBED, NOT LINKED)
+====================================================
+
+1) LANDING PAGE
+• App name at top: “Namma Ooru Vandi”
+• Subtitle: “Real-Time Town Bus Tracking”
+• Illustration of bus + map background
+• Two large buttons:
+  - Driver Login
+  - User Login
+
+2) DRIVER DASHBOARD
+• Title: “Driver Panel”
+• Status indicator: Trip Active / Trip Inactive
+• Buttons:
+  - Enable GPS
+  - Connect Crowd Counter
+  - Start Trip
+  - End Trip
+
+3) USER DASHBOARD
+• Title: “Track Your Bus”
+• Input:
+  - Select Bus Stop
+  - Select Bus Number
+• Button:
+  - Track Bus Live
+• Information cards:
+  - ETA
+  - Crowd Level (Low / Medium / High)
+• Large Map View
+
+4) MAP VIEW
+• Full-width map
+• Fixed markers for bus stops
+• Route polyline between stops
+• Animated BUS ICON that moves in real time
+• Map auto-centers on bus when tracking enabled
+
+====================================================
+BUS STOP & ROUTE DATA (STATIC DEMO)
+====================================================
+Hardcode these stops:
+
+• Central Bus Stand (10.7905, 78.7047)
+• Chatram Bus Stop (10.7841, 78.7032)
+• College Stop (10.8012, 78.7203)
+• Market Stop (10.7989, 78.7101)
+
+Draw a visible route line connecting these stops.
+
+====================================================
+DRIVER FUNCTIONALITY (REAL WORLD LOGIC)
+====================================================
+• Driver logs in
+• Enables GPS permission
+• Clicks “Start Trip”
+• App fetches GPS every 3–5 seconds
+• Publishes GPS data via MQTT to:
+
+  topic: bus/101/location
+
+Payload:
+{
+  "lat": number,
+  "lon": number,
+  "speed": number,
+  "timestamp": number
+}
+
+• Crowd counter (simulated ESP8266 input):
+  - Crowd count sent to topic:
+    bus/101/crowd
+
+Payload:
+{
+  "count": number
+}
+
+• Clicking “End Trip”:
+  - Stops GPS
+  - Stops MQTT publish
+
+====================================================
+USER FUNCTIONALITY (REAL WORLD LOGIC)
+====================================================
+• User selects bus stop and bus number
+• Clicks “Track Bus Live”
+• App subscribes to:
+  - bus/101/location
+  - bus/101/crowd
+
+• Map updates:
+  - Bus icon moves smoothly
+  - ETA recalculated based on distance
+• Crowd level displayed as:
+  - Low (Green)
+  - Medium (Orange)
+  - High (Red)
+
+====================================================
+ACCIDENT PREVENTION LOGIC
+====================================================
+• Define safe passenger threshold (e.g., 45)
+• If crowd count exceeds threshold:
+  - Display alert on User UI
+  - Mark bus as “Overcrowded”
+• Purpose:
+  - Prevent boarding
+  - Reduce accident risk
+  - Inform authorities (future scope)
+
+====================================================
+LOW BANDWIDTH MODE (CRITICAL FEATURE)
+====================================================
+• MQTT used instead of WebSockets
+• Only essential data transmitted
+• Small payload size
+• System must remain usable on slow 2G/3G networks
+• UI avoids heavy animations
+
+====================================================
+BACKEND RESPONSIBILITIES
+====================================================
+• Handle MQTT broker connection
+• Broadcast real-time data
+• Maintain last known bus state
+• Serve frontend
+• Optional Firestore sync for persistence
+
+====================================================
+PROJECT STRUCTURE
+====================================================
+/client
+  /src
+    /pages (Landing, Driver, User)
+    /components (MapView, BusMarker, CrowdIndicator)
+    /services (mqttClient.js, gpsService.js)
+    App.jsx
+
+/server
+  index.js
+  mqttHandler.js
+
+====================================================
+DEMO SCENARIO (MUST WORK)
+====================================================
+1) Open Driver view on Phone 1
+2) Start Trip → GPS publishing
+3) Open User view on Phone 2
+4) Track Bus → bus moves on map
+5) Simulate crowd increase → UI updates live
+6) Crowd exceeds limit → alert shown
+7) End Trip → tracking stops
+
+====================================================
+DELIVERABLES
+====================================================
+• Fully working Replit application
+• Clear run instructions
+• Clean, commented code
+• Hackathon-stable behavior
+• Realistic public transport simulation
+
+====================================================
+IMPORTANT CONSTRAINTS
+====================================================
+• Do NOT overengineer
+• Focus on clarity & reliability
+• Assume judges will live-test it
+• Prioritize realism over extra features
+
+Now build the entire application step by step:
+1) Project setup
+2) Backend + MQTT
+3) Frontend pages
+4) Map & route rendering
+5) Crowd + safety logic
+6) Final testing guide
